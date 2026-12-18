@@ -20,14 +20,14 @@ class _SignatureSectionState extends State<SignatureSection> {
   /// Zone order, the label in both languages, and the region of the foot box
   /// that the tap target covers: x0, y0, x1, y1 as fractions.
   static const _zones = <List<dynamic>>[
-    ['1', 'Big toe', 'الإبهام', 0.20, 0.02, 0.42, 0.21],
-    ['2', 'Second toe', 'الإصبع الثاني', 0.42, 0.01, 0.56, 0.18],
-    ['3', 'Third toe', 'الإصبع الثالث', 0.56, 0.01, 0.68, 0.17],
-    ['4', 'Fourth toe', 'الإصبع الرابع', 0.68, 0.02, 0.80, 0.18],
-    ['5', 'Little toe', 'الإصبع الخنصر', 0.80, 0.04, 0.95, 0.21],
-    ['6', 'Top of foot', 'أعلى القدم', 0.28, 0.21, 0.78, 0.46],
-    ['7', 'Sole', 'أسفل القدم', 0.26, 0.46, 0.78, 0.73],
-    ['8', 'Heel', 'الكعب', 0.30, 0.73, 0.74, 0.97],
+    ['1', 'Big toe', 'الإبهام', 0.20, 0.08, 0.36, 0.28],
+    ['2', 'Second toe', 'الإصبع الثاني', 0.36, 0.06, 0.50, 0.25],
+    ['3', 'Third toe', 'الإصبع الثالث', 0.50, 0.06, 0.64, 0.24],
+    ['4', 'Fourth toe', 'الإصبع الرابع', 0.64, 0.07, 0.78, 0.25],
+    ['5', 'Little toe', 'الإصبع الخنصر', 0.78, 0.09, 0.96, 0.28],
+    ['6', 'Top of foot', 'أعلى القدم', 0.24, 0.28, 0.80, 0.50],
+    ['7', 'Sole', 'أسفل القدم', 0.24, 0.50, 0.80, 0.76],
+    ['8', 'Heel', 'الكعب', 0.28, 0.76, 0.76, 0.99],
   ];
 
   @override
@@ -84,13 +84,11 @@ class _SignatureSectionState extends State<SignatureSection> {
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: 10),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        Column(
           children: [
             for (final side in ['L', 'R'])
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
                   child: Column(
                     children: [
                       Text(
@@ -101,7 +99,7 @@ class _SignatureSectionState extends State<SignatureSection> {
                       ),
                       const SizedBox(height: 6),
                       AspectRatio(
-                        aspectRatio: 0.56,
+                        aspectRatio: 1.25,
                         child: LayoutBuilder(builder: (context, box) {
                           final w = box.maxWidth;
                           final h = box.maxHeight;
@@ -172,7 +170,6 @@ class _SignatureSectionState extends State<SignatureSection> {
                     ],
                   ),
                 ),
-              ),
           ],
         ),
         const SizedBox(height: 6),
@@ -219,11 +216,11 @@ class _FootPainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
     final body = Path()
-      ..moveTo(w * 0.30, h * 0.20)
-      ..quadraticBezierTo(w * 0.20, h * 0.36, w * 0.27, h * 0.56)
-      ..quadraticBezierTo(w * 0.33, h * 0.86, w * 0.52, h * 0.95)
-      ..quadraticBezierTo(w * 0.72, h * 0.90, w * 0.75, h * 0.62)
-      ..quadraticBezierTo(w * 0.77, h * 0.38, w * 0.72, h * 0.20)
+      ..moveTo(w * 0.26, h * 0.26)
+      ..quadraticBezierTo(w * 0.18, h * 0.40, w * 0.26, h * 0.58)
+      ..quadraticBezierTo(w * 0.32, h * 0.88, w * 0.52, h * 0.97)
+      ..quadraticBezierTo(w * 0.74, h * 0.92, w * 0.76, h * 0.64)
+      ..quadraticBezierTo(w * 0.78, h * 0.40, w * 0.74, h * 0.26)
       ..close();
     canvas.drawPath(body, Paint()..color = fill.withValues(alpha: 0.55));
     canvas.drawPath(
@@ -239,11 +236,11 @@ class _FootPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.1;
     const toes = <List<double>>[
-      [0.31, 0.15, 0.075],
-      [0.47, 0.11, 0.052],
-      [0.60, 0.10, 0.047],
-      [0.72, 0.11, 0.042],
-      [0.85, 0.15, 0.038],
+      [0.28, 0.19, 0.085],
+      [0.43, 0.16, 0.058],
+      [0.57, 0.15, 0.052],
+      [0.71, 0.16, 0.047],
+      [0.865, 0.19, 0.040],
     ];
     for (final toe in toes) {
       final rect = Rect.fromCircle(
