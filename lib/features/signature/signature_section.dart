@@ -17,17 +17,18 @@ class SignatureSection extends StatefulWidget {
 class _SignatureSectionState extends State<SignatureSection> {
   final Set<String> _noted = {};
 
-  /// Zone order, the label in both languages, and the region of the foot box
-  /// that the tap target covers: x0, y0, x1, y1 as fractions.
+  /// Zone order, the label in both languages, the region of the foot box the
+  /// tap target covers for the left foot (x0, y0, x1, y1), and where its dot
+  /// sits. The right foot is the mirror of these.
   static const _zones = <List<dynamic>>[
-    ['1', 'Big toe', 'الإبهام', 0.20, 0.08, 0.36, 0.28],
-    ['2', 'Second toe', 'الإصبع الثاني', 0.36, 0.06, 0.50, 0.25],
-    ['3', 'Third toe', 'الإصبع الثالث', 0.50, 0.06, 0.64, 0.24],
-    ['4', 'Fourth toe', 'الإصبع الرابع', 0.64, 0.07, 0.78, 0.25],
-    ['5', 'Little toe', 'الإصبع الخنصر', 0.78, 0.09, 0.96, 0.28],
-    ['6', 'Top of foot', 'أعلى القدم', 0.24, 0.28, 0.80, 0.50],
-    ['7', 'Sole', 'أسفل القدم', 0.24, 0.50, 0.80, 0.76],
-    ['8', 'Heel', 'الكعب', 0.28, 0.76, 0.76, 0.99],
+    ['1', 'Big toe', 'الإبهام', 0.70, 0.14, 0.86, 0.38, 0.78, 0.26],
+    ['2', 'Second toe', 'الإصبع الثاني', 0.56, 0.12, 0.70, 0.36, 0.63, 0.24],
+    ['3', 'Third toe', 'الإصبع الثالث', 0.42, 0.12, 0.56, 0.35, 0.49, 0.235],
+    ['4', 'Fourth toe', 'الإصبع الرابع', 0.28, 0.12, 0.42, 0.36, 0.35, 0.245],
+    ['5', 'Little toe', 'الإصبع الخنصر', 0.14, 0.15, 0.28, 0.38, 0.21, 0.28],
+    ['6', 'Top of foot', 'أعلى القدم', 0.20, 0.38, 0.80, 0.60, 0.50, 0.48],
+    ['7', 'Sole', 'أسفل القدم', 0.24, 0.60, 0.76, 0.80, 0.50, 0.70],
+    ['8', 'Heel', 'الكعب', 0.30, 0.80, 0.72, 0.99, 0.50, 0.89],
   ];
 
   @override
@@ -42,10 +43,12 @@ class _SignatureSectionState extends State<SignatureSection> {
       lang == 'ar' ? zone[2] as String : zone[1] as String;
 
   Future<void> _save(String lang) async {
-    final names = _zones
-        .where((zone) => _noted.contains(zone[0] as String))
-        .map((zone) => _name(zone, lang))
-        .join(', ');
+    final names = <String>[
+      for (final side in ['L', 'R'])
+        for (final zone in _zones)
+          if (_noted.contains('$side${zone[0]}'))
+            '${_name(zone, lang)} (${side == 'L' ? (lang == 'ar' ? 'يسرى' : 'left') : (lang == 'ar' ? 'يمنى' : 'right')})',
+    ].join(lang == 'ar' ? '، ' : ', ');
     await widget.state.addEntry(LogEntry(
       date: DateTime.now(),
       values: {'check': _noted.isEmpty ? 'clean' : 'issue'},
@@ -64,10 +67,12 @@ class _SignatureSectionState extends State<SignatureSection> {
   Widget build(BuildContext context) {
     final lang = widget.state.lang;
     final scheme = Theme.of(context).colorScheme;
-    final marked = _zones
-        .where((zone) => _noted.contains(zone[0] as String))
-        .map((zone) => _name(zone, lang))
-        .join(lang == 'ar' ? '، ' : ', ');
+    final marked = <String>[
+      for (final side in ['L', 'R'])
+        for (final zone in _zones)
+          if (_noted.contains('$side${zone[0]}'))
+            '${_name(zone, lang)} (${side == 'L' ? (lang == 'ar' ? 'يسرى' : 'left') : (lang == 'ar' ? 'يمنى' : 'right')})',
+    ].join(lang == 'ar' ? '، ' : ', ');
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -84,96 +89,95 @@ class _SignatureSectionState extends State<SignatureSection> {
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: 10),
-        Column(
-          children: [
-            for (final side in ['L', 'R'])
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                  child: Column(
-                    children: [
-                      Text(
-                        side == 'L'
-                            ? (lang == 'ar' ? 'القدم اليسرى' : 'Left foot')
-                            : (lang == 'ar' ? 'القدم اليمنى' : 'Right foot'),
-                        style: const TextStyle(fontWeight: FontWeight.w700),
-                      ),
-                      const SizedBox(height: 6),
-                      AspectRatio(
-                        aspectRatio: 1.25,
-                        child: LayoutBuilder(builder: (context, box) {
-                          final w = box.maxWidth;
-                          final h = box.maxHeight;
-                          return Stack(
-                            children: [
-                              Positioned.fill(
-                                child: IgnorePointer(
-                                  child: CustomPaint(
-                                    painter: _FootPainter(
-                                      scheme.outline,
-                                      scheme.surfaceContainerHighest,
-                                      scheme.surface,
+        for (final side in ['L', 'R'])
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Column(
+              children: [
+                Text(
+                  side == 'L'
+                      ? (lang == 'ar' ? 'القدم اليسرى' : 'Left foot')
+                      : (lang == 'ar' ? 'القدم اليمنى' : 'Right foot'),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(height: 6),
+                AspectRatio(
+                  aspectRatio: 1.15,
+                  child: LayoutBuilder(builder: (context, box) {
+                    final w = box.maxWidth;
+                    final h = box.maxHeight;
+                    final mirror = side == 'R';
+                    return Stack(
+                      children: [
+                        Positioned.fill(
+                          child: IgnorePointer(
+                            child: CustomPaint(
+                              painter: _FootPainter(
+                                scheme.outline,
+                                scheme.surfaceContainerHighest,
+                                scheme.surface,
+                                mirror,
+                              ),
+                            ),
+                          ),
+                        ),
+                        for (final zone in _zones)
+                          Positioned(
+                            left: (mirror
+                                    ? 1 - (zone[5] as double)
+                                    : (zone[3] as double)) *
+                                w,
+                            top: (zone[4] as double) * h,
+                            width: ((zone[5] as double) - (zone[3] as double)) * w,
+                            height: ((zone[6] as double) - (zone[4] as double)) * h,
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTap: () => setState(() {
+                                final key = '$side${zone[0]}';
+                                if (_noted.contains(key)) {
+                                  _noted.remove(key);
+                                } else {
+                                  _noted.add(key);
+                                }
+                              }),
+                              child: Align(
+                                alignment: Alignment.center,
+                                child: Container(
+                                  width: 22,
+                                  height: 22,
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: _noted.contains('$side${zone[0]}')
+                                        ? scheme.error
+                                        : scheme.surface,
+                                    border: Border.all(
+                                      color: _noted.contains('$side${zone[0]}')
+                                          ? scheme.error
+                                          : scheme.outlineVariant,
+                                    ),
+                                  ),
+                                  child: Text(
+                                    zone[0] as String,
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700,
+                                      color: _noted.contains('$side${zone[0]}')
+                                          ? scheme.onError
+                                          : scheme.onSurfaceVariant,
                                     ),
                                   ),
                                 ),
                               ),
-                              for (final zone in _zones)
-                                Positioned(
-                                  left: (zone[3] as double) * w,
-                                  top: (zone[4] as double) * h,
-                                  width: ((zone[5] as double) - (zone[3] as double)) * w,
-                                  height: ((zone[6] as double) - (zone[4] as double)) * h,
-                                  child: GestureDetector(
-                                    behavior: HitTestBehavior.opaque,
-                                    onTap: () => setState(() {
-                                      final key = '$side${zone[0]}';
-                                      if (_noted.contains(key)) {
-                                        _noted.remove(key);
-                                      } else {
-                                        _noted.add(key);
-                                      }
-                                    }),
-                                    child: Center(
-                                      child: Container(
-                                        width: 22,
-                                        height: 22,
-                                        alignment: Alignment.center,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: _noted.contains('$side${zone[0]}')
-                                              ? scheme.error
-                                              : scheme.surface,
-                                          border: Border.all(
-                                            color:
-                                                _noted.contains('$side${zone[0]}')
-                                                    ? scheme.error
-                                                    : scheme.outlineVariant,
-                                          ),
-                                        ),
-                                        child: Text(
-                                          zone[0] as String,
-                                          style: TextStyle(
-                                            fontSize: 11,
-                                            fontWeight: FontWeight.w700,
-                                            color:
-                                                _noted.contains('$side${zone[0]}')
-                                                    ? scheme.onError
-                                                    : scheme.onSurfaceVariant,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                            ],
-                          );
-                        }),
-                      ),
-                    ],
-                  ),
+                            ),
+                          ),
+                      ],
+                    );
+                  }),
                 ),
-          ],
-        ),
-        const SizedBox(height: 6),
+              ],
+            ),
+          ),
         Wrap(
           spacing: 10,
           runSpacing: 2,
@@ -204,57 +208,72 @@ class _SignatureSectionState extends State<SignatureSection> {
   }
 }
 
-/// A foot outline: heel, arch and five toes, drawn so the zones sit on a foot
-/// rather than on a list.
+/// A foot from above: heel, arch on the inner side, and five toes drawn into
+/// the silhouette with sizes stepping down from the big toe to the little one.
+/// The right foot is the same shape mirrored.
 class _FootPainter extends CustomPainter {
-  _FootPainter(this.outline, this.fill, this.surface);
+  _FootPainter(this.outline, this.fill, this.surface, this.mirror);
 
   final Color outline;
   final Color fill;
   final Color surface;
+  final bool mirror;
 
   @override
   void paint(Canvas canvas, Size size) {
+    canvas.save();
+    if (mirror) {
+      canvas.translate(size.width, 0);
+      canvas.scale(-1, 1);
+    }
     final w = size.width;
     final h = size.height;
+
     final body = Path()
-      ..moveTo(w * 0.26, h * 0.28)
-      ..quadraticBezierTo(w * 0.18, h * 0.40, w * 0.26, h * 0.58)
-      ..quadraticBezierTo(w * 0.32, h * 0.88, w * 0.52, h * 0.97)
-      ..quadraticBezierTo(w * 0.74, h * 0.92, w * 0.76, h * 0.64)
-      ..quadraticBezierTo(w * 0.78, h * 0.40, w * 0.74, h * 0.26)
+      ..moveTo(w * 0.86, h * 0.34)
+      ..quadraticBezierTo(w * 0.56, h * 0.50, w * 0.70, h * 0.72)
+      ..quadraticBezierTo(w * 0.66, h * 0.92, w * 0.50, h * 0.97)
+      ..quadraticBezierTo(w * 0.34, h * 0.94, w * 0.26, h * 0.80)
+      ..quadraticBezierTo(w * 0.18, h * 0.60, w * 0.14, h * 0.40)
+      ..lineTo(w * 0.14, h * 0.32)
+      ..lineTo(w * 0.86, h * 0.32)
       ..close();
-    canvas.drawPath(body, Paint()..color = fill.withValues(alpha: 0.55));
-    canvas.drawPath(
-      body,
-      Paint()
-        ..color = outline.withValues(alpha: 0.6)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.4,
-    );
-    final toePaint = Paint()..color = surface;
-    final toeStroke = Paint()
-      ..color = outline.withValues(alpha: 0.75)
+
+    final fillPaint = Paint()..color = fill.withValues(alpha: 0.55);
+    final strokePaint = Paint()
+      ..color = outline.withValues(alpha: 0.65)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.3;
+      ..strokeWidth = 1.4;
+
+    canvas.drawPath(body, fillPaint);
+    canvas.drawPath(body, strokePaint);
+
+    // Toes: the big toe first at the inner side, stepping down to the little
+    // toe, each sitting on the top edge so the silhouette carries them.
     const toes = <List<double>>[
-      [0.28, 0.20, 0.090],
-      [0.43, 0.175, 0.062],
-      [0.57, 0.165, 0.056],
-      [0.71, 0.175, 0.050],
-      [0.865, 0.20, 0.043],
+      [0.78, 0.26, 0.085, 0.105],
+      [0.63, 0.24, 0.062, 0.082],
+      [0.49, 0.235, 0.058, 0.076],
+      [0.35, 0.245, 0.052, 0.068],
+      [0.21, 0.28, 0.048, 0.058],
     ];
+    final toeFill = Paint()..color = surface;
     for (final toe in toes) {
-      final rect = Rect.fromCircle(
+      final rect = Rect.fromCenter(
         center: Offset(toe[0] * w, toe[1] * h),
-        radius: toe[2] * w,
+        width: toe[2] * 2 * w,
+        height: toe[3] * 2 * h,
       );
-      canvas.drawOval(rect, toePaint);
-      canvas.drawOval(rect, toeStroke);
+      canvas.drawOval(rect, toeFill);
+      canvas.drawOval(rect, strokePaint);
     }
+    canvas.restore();
   }
 
   @override
   bool shouldRepaint(covariant _FootPainter old) =>
-      old.outline != outline || old.fill != fill || old.surface != surface;
+      old.outline != outline ||
+      old.fill != fill ||
+      old.surface != surface ||
+      old.mirror != mirror;
 }
