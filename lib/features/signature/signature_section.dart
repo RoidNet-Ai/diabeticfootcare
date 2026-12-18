@@ -16,6 +16,26 @@ class SignatureSection extends StatefulWidget {
 class _SignatureSectionState extends State<SignatureSection> {
   final Set<String> _noted = {};
 
+  /// Where each zone sits on the drawing, as a fraction of the foot box, in the
+  /// same order as [_zones]: toes, sole, heel, between toes, nail, top.
+  static const _spots = <List<double>>[
+    [0.50, 0.14],
+    [0.50, 0.55],
+    [0.50, 0.84],
+    [0.28, 0.23],
+    [0.74, 0.06],
+    [0.50, 0.36],
+  ];
+
+  static const _zoneNames = <List<String>>[
+    ['toes', 'أصابع'],
+    ['sole', 'أسفل'],
+    ['heel', 'كعب'],
+    ['between toes', 'بين الأصابع'],
+    ['nail', 'ظفر'],
+    ['top', 'أعلى'],
+  ];
+
   static const _zones = <List<String>>[
     ['L1', 'Left toes', 'أصابع اليسرى'],
     ['L2', 'Left sole', 'أسفل اليسرى'],
@@ -77,40 +97,101 @@ class _SignatureSectionState extends State<SignatureSection> {
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: 12),
-        for (final side in ['L', 'R'])
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  side == 'L'
-                      ? (lang == 'ar' ? 'القدم اليسرى' : 'Left foot')
-                      : (lang == 'ar' ? 'القدم اليمنى' : 'Right foot'),
-                  style: const TextStyle(fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 6),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: [
-                    for (final zone in _zones.where((z) => z[0].startsWith(side)))
-                      FilterChip(
-                        label: Text(lang == 'ar' ? zone[2] : zone[1]),
-                        selected: _noted.contains(zone[0]),
-                        onSelected: (on) => setState(() {
-                          if (on) {
-                            _noted.add(zone[0]);
-                          } else {
-                            _noted.remove(zone[0]);
-                          }
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final side in ['L', 'R'])
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  child: Column(
+                    children: [
+                      Text(
+                        side == 'L'
+                            ? (lang == 'ar' ? 'القدم اليسرى' : 'Left foot')
+                            : (lang == 'ar' ? 'القدم اليمنى' : 'Right foot'),
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 6),
+                      AspectRatio(
+                        aspectRatio: 0.54,
+                        child: LayoutBuilder(builder: (context, box) {
+                          final w = box.maxWidth;
+                          final h = box.maxHeight;
+                          return Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              Positioned.fill(
+                                child: CustomPaint(
+                                  painter: _FootPainter(
+                                    scheme.outline,
+                                    scheme.surfaceContainerHighest,
+                                  ),
+                                ),
+                              ),
+                              for (var i = 0; i < _spots.length; i++)
+                                Positioned(
+                                  left: _spots[i][0] * w - 15,
+                                  top: _spots[i][1] * h - 15,
+                                  child: GestureDetector(
+                                    onTap: () => setState(() {
+                                      final key = '$side${i + 1}';
+                                      if (_noted.contains(key)) {
+                                        _noted.remove(key);
+                                      } else {
+                                        _noted.add(key);
+                                      }
+                                    }),
+                                    child: Container(
+                                      width: 30,
+                                      height: 30,
+                                      alignment: Alignment.center,
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: _noted.contains('$side${i + 1}')
+                                            ? scheme.error
+                                            : scheme.surface,
+                                        border: Border.all(
+                                          color: _noted.contains('$side${i + 1}')
+                                              ? scheme.error
+                                              : scheme.outlineVariant,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        '${i + 1}',
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w700,
+                                          color: _noted.contains('$side${i + 1}')
+                                              ? scheme.onError
+                                              : scheme.onSurfaceVariant,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          );
                         }),
                       ),
-                  ],
+                    ],
+                  ),
                 ),
-              ],
-            ),
-          ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Wrap(
+          spacing: 8,
+          runSpacing: 2,
+          children: [
+            for (var i = 0; i < _spots.length; i++)
+              Text(
+                '${i + 1} ${lang == 'ar' ? _zoneNames[i][1] : _zoneNames[i][0]}',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+          ],
+        ),
         const SizedBox(height: 8),
         Text(
           _noted.isEmpty
@@ -128,4 +209,59 @@ class _SignatureSectionState extends State<SignatureSection> {
       ],
     );
   }
+}
+
+
+/// A foot outline: the heel, the arch and five toes, drawn so the zones sit on
+/// a foot rather than on a list.
+class _FootPainter extends CustomPainter {
+  _FootPainter(this.outline, this.fill);
+
+  final Color outline;
+  final Color fill;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final body = Path()
+      ..moveTo(w * 0.30, h * 0.16)
+      ..quadraticBezierTo(w * 0.16, h * 0.34, w * 0.26, h * 0.55)
+      ..quadraticBezierTo(w * 0.32, h * 0.86, w * 0.52, h * 0.93)
+      ..quadraticBezierTo(w * 0.74, h * 0.90, w * 0.76, h * 0.62)
+      ..quadraticBezierTo(w * 0.78, h * 0.36, w * 0.72, h * 0.17)
+      ..close();
+    canvas.drawPath(body, Paint()..color = fill.withValues(alpha: 0.55));
+    canvas.drawPath(
+      body,
+      Paint()
+        ..color = outline.withValues(alpha: 0.6)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.4,
+    );
+    final toePaint = Paint()..color = fill.withValues(alpha: 0.9);
+    final toeStroke = Paint()
+      ..color = outline.withValues(alpha: 0.5)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.1;
+    const toes = <List<double>>[
+      [0.30, 0.13, 0.055],
+      [0.41, 0.09, 0.048],
+      [0.52, 0.08, 0.044],
+      [0.62, 0.10, 0.040],
+      [0.71, 0.13, 0.036],
+    ];
+    for (final toe in toes) {
+      final rect = Rect.fromCircle(
+        center: Offset(toe[0] * w, toe[1] * h),
+        radius: toe[2] * w,
+      );
+      canvas.drawOval(rect, toePaint);
+      canvas.drawOval(rect, toeStroke);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _FootPainter old) =>
+      old.outline != outline || old.fill != fill;
 }
