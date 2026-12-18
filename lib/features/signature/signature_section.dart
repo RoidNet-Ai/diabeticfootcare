@@ -31,6 +31,14 @@ class _SignatureSectionState extends State<SignatureSection> {
     ['R6', 'Right top', 'أعلى اليمنى'],
   ];
 
+  @override
+  void initState() {
+    super.initState();
+    if (widget.state.showExample) {
+      _noted.addAll({'L1', 'R3'});
+    }
+  }
+
   Future<void> _save(String lang) async {
     final names = _zones
         .where((zone) => _noted.contains(zone[0]))
