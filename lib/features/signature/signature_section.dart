@@ -111,6 +111,7 @@ class _SignatureSectionState extends State<SignatureSection> {
                                     painter: _FootPainter(
                                       scheme.outline,
                                       scheme.surfaceContainerHighest,
+                                      scheme.surface,
                                     ),
                                   ),
                                 ),
@@ -206,17 +207,18 @@ class _SignatureSectionState extends State<SignatureSection> {
 /// A foot outline: heel, arch and five toes, drawn so the zones sit on a foot
 /// rather than on a list.
 class _FootPainter extends CustomPainter {
-  _FootPainter(this.outline, this.fill);
+  _FootPainter(this.outline, this.fill, this.surface);
 
   final Color outline;
   final Color fill;
+  final Color surface;
 
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
     final body = Path()
-      ..moveTo(w * 0.26, h * 0.26)
+      ..moveTo(w * 0.26, h * 0.28)
       ..quadraticBezierTo(w * 0.18, h * 0.40, w * 0.26, h * 0.58)
       ..quadraticBezierTo(w * 0.32, h * 0.88, w * 0.52, h * 0.97)
       ..quadraticBezierTo(w * 0.74, h * 0.92, w * 0.76, h * 0.64)
@@ -230,17 +232,17 @@ class _FootPainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.4,
     );
-    final toePaint = Paint()..color = fill.withValues(alpha: 0.9);
+    final toePaint = Paint()..color = surface;
     final toeStroke = Paint()
-      ..color = outline.withValues(alpha: 0.5)
+      ..color = outline.withValues(alpha: 0.75)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.1;
+      ..strokeWidth = 1.3;
     const toes = <List<double>>[
-      [0.28, 0.19, 0.085],
-      [0.43, 0.16, 0.058],
-      [0.57, 0.15, 0.052],
-      [0.71, 0.16, 0.047],
-      [0.865, 0.19, 0.040],
+      [0.28, 0.20, 0.090],
+      [0.43, 0.175, 0.062],
+      [0.57, 0.165, 0.056],
+      [0.71, 0.175, 0.050],
+      [0.865, 0.20, 0.043],
     ];
     for (final toe in toes) {
       final rect = Rect.fromCircle(
@@ -254,5 +256,5 @@ class _FootPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _FootPainter old) =>
-      old.outline != outline || old.fill != fill;
+      old.outline != outline || old.fill != fill || old.surface != surface;
 }
