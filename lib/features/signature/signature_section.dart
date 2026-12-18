@@ -2,8 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/state/app_state.dart';
 
-/// The foot map: twelve zones, tapped where something was found, saved as one
-/// check entry. This screen exists only in this app.
+/// The foot map: a drawn foot, left and right, where the region of each spot is
+/// the tap target and the dot is only the marker. Saved as one check entry.
+/// This screen exists only in this app.
 class SignatureSection extends StatefulWidget {
   const SignatureSection({super.key, required this.state});
 
@@ -16,53 +17,34 @@ class SignatureSection extends StatefulWidget {
 class _SignatureSectionState extends State<SignatureSection> {
   final Set<String> _noted = {};
 
-  /// Where each zone sits on the drawing, as a fraction of the foot box, in the
-  /// same order as [_zones]: toes, sole, heel, between toes, nail, top.
-  static const _spots = <List<double>>[
-    [0.50, 0.14],
-    [0.50, 0.55],
-    [0.50, 0.84],
-    [0.28, 0.23],
-    [0.74, 0.06],
-    [0.50, 0.36],
-  ];
-
-  static const _zoneNames = <List<String>>[
-    ['toes', 'أصابع'],
-    ['sole', 'أسفل'],
-    ['heel', 'كعب'],
-    ['between toes', 'بين الأصابع'],
-    ['nail', 'ظفر'],
-    ['top', 'أعلى'],
-  ];
-
-  static const _zones = <List<String>>[
-    ['L1', 'Left toes', 'أصابع اليسرى'],
-    ['L2', 'Left sole', 'أسفل اليسرى'],
-    ['L3', 'Left heel', 'كعب اليسرى'],
-    ['L4', 'Left between toes', 'بين أصابع اليسرى'],
-    ['L5', 'Left nail', 'ظفر اليسرى'],
-    ['L6', 'Left top', 'أعلى اليسرى'],
-    ['R1', 'Right toes', 'أصابع اليمنى'],
-    ['R2', 'Right sole', 'أسفل اليمنى'],
-    ['R3', 'Right heel', 'كعب اليمنى'],
-    ['R4', 'Right between toes', 'بين أصابع اليمنى'],
-    ['R5', 'Right nail', 'ظفر اليمنى'],
-    ['R6', 'Right top', 'أعلى اليمنى'],
+  /// Zone order, the label in both languages, and the region of the foot box
+  /// that the tap target covers: x0, y0, x1, y1 as fractions.
+  static const _zones = <List<dynamic>>[
+    ['1', 'Big toe', 'الإبهام', 0.20, 0.02, 0.42, 0.21],
+    ['2', 'Second toe', 'الإصبع الثاني', 0.42, 0.01, 0.56, 0.18],
+    ['3', 'Third toe', 'الإصبع الثالث', 0.56, 0.01, 0.68, 0.17],
+    ['4', 'Fourth toe', 'الإصبع الرابع', 0.68, 0.02, 0.80, 0.18],
+    ['5', 'Little toe', 'الإصبع الخنصر', 0.80, 0.04, 0.95, 0.21],
+    ['6', 'Top of foot', 'أعلى القدم', 0.28, 0.21, 0.78, 0.46],
+    ['7', 'Sole', 'أسفل القدم', 0.26, 0.46, 0.78, 0.73],
+    ['8', 'Heel', 'الكعب', 0.30, 0.73, 0.74, 0.97],
   ];
 
   @override
   void initState() {
     super.initState();
     if (widget.state.showExample) {
-      _noted.addAll({'L1', 'R3'});
+      _noted.addAll({'L1', 'R8'});
     }
   }
 
+  String _name(List<dynamic> zone, String lang) =>
+      lang == 'ar' ? zone[2] as String : zone[1] as String;
+
   Future<void> _save(String lang) async {
     final names = _zones
-        .where((zone) => _noted.contains(zone[0]))
-        .map((zone) => lang == 'ar' ? zone[2] : zone[1])
+        .where((zone) => _noted.contains(zone[0] as String))
+        .map((zone) => _name(zone, lang))
         .join(', ');
     await widget.state.addEntry(LogEntry(
       date: DateTime.now(),
@@ -82,6 +64,11 @@ class _SignatureSectionState extends State<SignatureSection> {
   Widget build(BuildContext context) {
     final lang = widget.state.lang;
     final scheme = Theme.of(context).colorScheme;
+    final marked = _zones
+        .where((zone) => _noted.contains(zone[0] as String))
+        .map((zone) => _name(zone, lang))
+        .join(lang == 'ar' ? '، ' : ', ');
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -92,18 +79,18 @@ class _SignatureSectionState extends State<SignatureSection> {
         const SizedBox(height: 4),
         Text(
           lang == 'ar'
-              ? 'اضغط كل موضع وجدت فيه شيئاً اليوم، ثم احفظ الفحص.'
-              : 'Tap every spot where you found something today, then save the check.',
+              ? 'اضغط أي جزء من القدم عند الموضع الذي وجدت فيه شيئاً اليوم، ثم احفظ الفحص.'
+              : 'Tap anywhere on a part of the foot where you found something today, then save the check.',
           style: Theme.of(context).textTheme.bodySmall,
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 10),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             for (final side in ['L', 'R'])
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: Column(
                     children: [
                       Text(
@@ -114,57 +101,65 @@ class _SignatureSectionState extends State<SignatureSection> {
                       ),
                       const SizedBox(height: 6),
                       AspectRatio(
-                        aspectRatio: 0.54,
+                        aspectRatio: 0.56,
                         child: LayoutBuilder(builder: (context, box) {
                           final w = box.maxWidth;
                           final h = box.maxHeight;
                           return Stack(
-                            clipBehavior: Clip.none,
                             children: [
                               Positioned.fill(
-                                child: CustomPaint(
-                                  painter: _FootPainter(
-                                    scheme.outline,
-                                    scheme.surfaceContainerHighest,
+                                child: IgnorePointer(
+                                  child: CustomPaint(
+                                    painter: _FootPainter(
+                                      scheme.outline,
+                                      scheme.surfaceContainerHighest,
+                                    ),
                                   ),
                                 ),
                               ),
-                              for (var i = 0; i < _spots.length; i++)
+                              for (final zone in _zones)
                                 Positioned(
-                                  left: _spots[i][0] * w - 15,
-                                  top: _spots[i][1] * h - 15,
+                                  left: (zone[3] as double) * w,
+                                  top: (zone[4] as double) * h,
+                                  width: ((zone[5] as double) - (zone[3] as double)) * w,
+                                  height: ((zone[6] as double) - (zone[4] as double)) * h,
                                   child: GestureDetector(
+                                    behavior: HitTestBehavior.opaque,
                                     onTap: () => setState(() {
-                                      final key = '$side${i + 1}';
+                                      final key = '$side${zone[0]}';
                                       if (_noted.contains(key)) {
                                         _noted.remove(key);
                                       } else {
                                         _noted.add(key);
                                       }
                                     }),
-                                    child: Container(
-                                      width: 30,
-                                      height: 30,
-                                      alignment: Alignment.center,
-                                      decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        color: _noted.contains('$side${i + 1}')
-                                            ? scheme.error
-                                            : scheme.surface,
-                                        border: Border.all(
-                                          color: _noted.contains('$side${i + 1}')
+                                    child: Center(
+                                      child: Container(
+                                        width: 22,
+                                        height: 22,
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: _noted.contains('$side${zone[0]}')
                                               ? scheme.error
-                                              : scheme.outlineVariant,
+                                              : scheme.surface,
+                                          border: Border.all(
+                                            color:
+                                                _noted.contains('$side${zone[0]}')
+                                                    ? scheme.error
+                                                    : scheme.outlineVariant,
+                                          ),
                                         ),
-                                      ),
-                                      child: Text(
-                                        '${i + 1}',
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w700,
-                                          color: _noted.contains('$side${i + 1}')
-                                              ? scheme.onError
-                                              : scheme.onSurfaceVariant,
+                                        child: Text(
+                                          zone[0] as String,
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.w700,
+                                            color:
+                                                _noted.contains('$side${zone[0]}')
+                                                    ? scheme.onError
+                                                    : scheme.onSurfaceVariant,
+                                          ),
                                         ),
                                       ),
                                     ),
@@ -182,12 +177,12 @@ class _SignatureSectionState extends State<SignatureSection> {
         ),
         const SizedBox(height: 6),
         Wrap(
-          spacing: 8,
+          spacing: 10,
           runSpacing: 2,
           children: [
-            for (var i = 0; i < _spots.length; i++)
+            for (final zone in _zones)
               Text(
-                '${i + 1} ${lang == 'ar' ? _zoneNames[i][1] : _zoneNames[i][0]}',
+                '${zone[0]} ${_name(zone, lang)}',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
           ],
@@ -197,8 +192,8 @@ class _SignatureSectionState extends State<SignatureSection> {
           _noted.isEmpty
               ? (lang == 'ar' ? 'لا مواضع محددة' : 'No spots marked')
               : (lang == 'ar'
-                  ? 'مواضع محددة: ${_noted.length}'
-                  : 'Marked: ${_noted.length}'),
+                  ? 'محدد (${_noted.length}): $marked'
+                  : 'Marked (${_noted.length}): $marked'),
           style: TextStyle(color: scheme.onSurfaceVariant),
         ),
         const SizedBox(height: 8),
@@ -211,9 +206,8 @@ class _SignatureSectionState extends State<SignatureSection> {
   }
 }
 
-
-/// A foot outline: the heel, the arch and five toes, drawn so the zones sit on
-/// a foot rather than on a list.
+/// A foot outline: heel, arch and five toes, drawn so the zones sit on a foot
+/// rather than on a list.
 class _FootPainter extends CustomPainter {
   _FootPainter(this.outline, this.fill);
 
@@ -225,11 +219,11 @@ class _FootPainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
     final body = Path()
-      ..moveTo(w * 0.30, h * 0.16)
-      ..quadraticBezierTo(w * 0.16, h * 0.34, w * 0.26, h * 0.55)
-      ..quadraticBezierTo(w * 0.32, h * 0.86, w * 0.52, h * 0.93)
-      ..quadraticBezierTo(w * 0.74, h * 0.90, w * 0.76, h * 0.62)
-      ..quadraticBezierTo(w * 0.78, h * 0.36, w * 0.72, h * 0.17)
+      ..moveTo(w * 0.30, h * 0.20)
+      ..quadraticBezierTo(w * 0.20, h * 0.36, w * 0.27, h * 0.56)
+      ..quadraticBezierTo(w * 0.33, h * 0.86, w * 0.52, h * 0.95)
+      ..quadraticBezierTo(w * 0.72, h * 0.90, w * 0.75, h * 0.62)
+      ..quadraticBezierTo(w * 0.77, h * 0.38, w * 0.72, h * 0.20)
       ..close();
     canvas.drawPath(body, Paint()..color = fill.withValues(alpha: 0.55));
     canvas.drawPath(
@@ -245,11 +239,11 @@ class _FootPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.1;
     const toes = <List<double>>[
-      [0.30, 0.13, 0.055],
-      [0.41, 0.09, 0.048],
-      [0.52, 0.08, 0.044],
-      [0.62, 0.10, 0.040],
-      [0.71, 0.13, 0.036],
+      [0.31, 0.15, 0.075],
+      [0.47, 0.11, 0.052],
+      [0.60, 0.10, 0.047],
+      [0.72, 0.11, 0.042],
+      [0.85, 0.15, 0.038],
     ];
     for (final toe in toes) {
       final rect = Rect.fromCircle(
