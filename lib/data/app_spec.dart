@@ -14,6 +14,7 @@ const AppSpec spec = AppSpec(
   introAr: 'معظم مشاكل القدم في السكري تبدأ بشيء صغير لم ينظر إليه أحد. هذا التطبيق فحص الدقيقتين اليومي وقواعد الحذاء والأظافر والعلامات التي تعني اتصل اليوم لا الأسبوع القادم.',
   hasSignature: true,
   hasSound: false,
+  hasMedicines: false,
   signatureTitleEn: 'Foot map check',
   signatureTitleAr: 'فحص بخريطة القدم',
   reportTitleEn: 'Foot check record',
