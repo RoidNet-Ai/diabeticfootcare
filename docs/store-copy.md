@@ -5,7 +5,8 @@ Copy is final for both stores. Nothing here is uploaded: the repo only holds the
 ## English
 
 - App name (19 chars): Diabetic Foot Check
-- Subtitle / short description (87 chars): A daily two-minute foot check, shoe and nail rules, and the signs that need care today.
+- App Store subtitle (29 chars): A two-minute daily foot check
+- Play short description (77 chars): A daily two-minute foot check, shoe and nail rules, and signs that need care.
 - Keywords: diabetic foot care, foot check, diabetes foot, foot ulcer, neuropathy foot care
 
 Full description:
@@ -22,14 +23,15 @@ The warning signs are blunt and separate: a wound that is not healing, spreading
 
 Log the check, pain, sensation and what you found. The record is what the clinician reads.
 
-Works offline. No account and no cloud: your entries stay on the phone. The free version shows one non-personalised banner ad, and Pro removes it. English and Arabic with full right-to-left layout.
+Works offline. No account and no cloud: your entries stay on the phone. The app carries one non-personalised banner ad, and the lifetime purchase removes it. English and Arabic with full right-to-left layout.
 
 This is a check routine and a record, not a medical device, and it does not replace your annual foot check, a podiatrist or your doctor.
 
 ## Arabic
 
 - App name (14 chars): فحص قدم السكري
-- Subtitle / short description (73 chars): فحص يومي دقيقتين وقواعد الحذاء والأظافر والعلامات التي تحتاج رعاية اليوم.
+- App Store subtitle (20 chars): فحص قدم يومي دقيقتان
+- Play short description (73 chars): فحص يومي دقيقتين وقواعد الحذاء والأظافر والعلامات التي تحتاج رعاية اليوم.
 - Keywords: فحص قدم السكري, العناية بقدم السكري, تقرح القدم, الاعتلال العصبي, قدم السكري
 
 Full description:
@@ -46,7 +48,7 @@ Full description:
 
 سجّل الفحص والألم والإحساس وما وجدته. والسجل هو ما يقرأه الطبيب.
 
-يعمل دون إنترنت. لا حساب ولا سحابة: تسجيلاتك تبقى على الهاتف. النسخة المجانية تعرض إعلاناً واحداً غير مخصص، وبرو تزيله. بالعربية والإنجليزية مع دعم كامل للاتجاه من اليمين إلى اليسار.
+يعمل دون إنترنت. لا حساب ولا سحابة: تسجيلاتك تبقى على الهاتف. يحمل التطبيق إعلاناً واحداً غير مخصص، والشراء لمرة واحدة يزيله. بالعربية والإنجليزية مع دعم كامل للاتجاه من اليمين إلى اليسار.
 
 هذا روتين فحص وسجل وليس جهازاً طبياً ولا يستبدل الفحص السنوي أو أخصائي القدم أو طبيبك.
 
