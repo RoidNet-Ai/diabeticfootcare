@@ -22,7 +22,7 @@ The warning signs are blunt and separate: a wound that is not healing, spreading
 
 Log the check, pain, sensation and what you found. The record is what the clinician reads.
 
-Works offline. No account, no cloud, no analytics, no ads. English and Arabic with full right-to-left layout.
+Works offline. No account and no cloud: your entries stay on the phone. The free version shows one non-personalised banner ad, and Pro removes it. English and Arabic with full right-to-left layout.
 
 This is a check routine and a record, not a medical device, and it does not replace your annual foot check, a podiatrist or your doctor.
 
@@ -46,7 +46,7 @@ Full description:
 
 سجّل الفحص والألم والإحساس وما وجدته. والسجل هو ما يقرأه الطبيب.
 
-يعمل دون إنترنت. لا حساب ولا سحابة ولا تحليلات ولا إعلانات. بالعربية والإنجليزية مع دعم كامل للاتجاه من اليمين إلى اليسار.
+يعمل دون إنترنت. لا حساب ولا سحابة: تسجيلاتك تبقى على الهاتف. النسخة المجانية تعرض إعلاناً واحداً غير مخصص، وبرو تزيله. بالعربية والإنجليزية مع دعم كامل للاتجاه من اليمين إلى اليسار.
 
 هذا روتين فحص وسجل وليس جهازاً طبياً ولا يستبدل الفحص السنوي أو أخصائي القدم أو طبيبك.
 
@@ -63,4 +63,4 @@ Full description:
 
 ## Store declarations
 
-Health declaration: check routine and record, no diagnosis. Data safety: all data on device. Ads: none. Privacy policy required before upload.
+Health declaration: check routine and record, no diagnosis. Data safety: all data on device. Ads: one non-personalised banner, no tracking and no ATT prompt; one lifetime in-app purchase (Pro) removes it and adds the appointment sheet. Privacy policy required before upload.
