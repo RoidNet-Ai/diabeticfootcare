@@ -13,6 +13,7 @@ const AppSpec spec = AppSpec(
   introEn: 'Most foot problems in diabetes start as something small that nobody looked at. This app is the daily two-minute check, the rules for shoes and nails, and the red flags that mean call today rather than next week.',
   introAr: 'معظم مشاكل القدم في السكري تبدأ بشيء صغير لم ينظر إليه أحد. هذا التطبيق فحص الدقيقتين اليومي وقواعد الحذاء والأظافر والعلامات التي تعني اتصل اليوم لا الأسبوع القادم.',
   hasSignature: true,
+  hasSound: false,
   signatureTitleEn: 'Foot map check',
   signatureTitleAr: 'فحص بخريطة القدم',
   reportTitleEn: 'Foot check record',
