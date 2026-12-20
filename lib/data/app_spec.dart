@@ -27,8 +27,8 @@ const AppSpec spec = AppSpec(
     'فحوص قدمك اليومية في ورقة واحدة',
     'السجل كاملاً ليظهر ما تغير على مدى أشهر',
   ],
-  signatureTitleEn: 'Foot map check',
-  signatureTitleAr: 'فحص بخريطة القدم',
+  signatureTitleEn: 'Where you found something today',
+  signatureTitleAr: 'ما وجدته اليوم على قدمك',
   reportTitleEn: 'Foot check record',
   reportTitleAr: 'سجل فحص القدم',
   sections: [
