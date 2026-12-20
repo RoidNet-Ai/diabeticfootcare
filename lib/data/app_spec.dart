@@ -15,6 +15,7 @@ const AppSpec spec = AppSpec(
   hasSignature: true,
   hasSound: false,
   hasMedicines: false,
+  feminine: false,
   proHeadlineEn: 'No ads, and one page for the foot check.',
   proHeadlineAr: 'بلا إعلانات، وصفحة واحدة لفحص القدم.',
   sheetIntroEn: 'Each foot check you logged, what you saw, and what you did.',
