@@ -37,8 +37,8 @@ const AppSpec spec = AppSpec(
       id: 'why',
       titleEn: 'Why feet need their own app',
       titleAr: 'لماذا تحتاج القدم تطبيقاً خاصاً',
-      subtitleEn: '',
-      subtitleAr: '',
+      subtitleEn: 'Two things happen in diabetes that turn a blister into an amputation risk: sensation fades and healing slows.',
+      subtitleAr: 'شيئان يحدثان في السكري يحولان البثرة إلى خطر بتر: تضاؤل الإحساس وبطء الشفاء.',
       items: [
         Item(
           titleEn: 'Nerve damage takes away the warning',
@@ -88,8 +88,8 @@ const AppSpec spec = AppSpec(
       id: 'check',
       titleEn: 'The daily check, in two minutes',
       titleAr: 'الفحص اليومي في دقيقتين',
-      subtitleEn: '',
-      subtitleAr: '',
+      subtitleEn: 'Same time every day, after a bath or before bed, in good light. The routine matters more than the effort.',
+      subtitleAr: 'الوقت نفسه كل يوم بعد الحمام أو قبل النوم وفي ضوء جيد. الروتين أهم من الجهد.',
       items: [
         Item(
           titleEn: 'Look at the top and the sole',
@@ -146,8 +146,8 @@ const AppSpec spec = AppSpec(
       id: 'shoes',
       titleEn: 'Shoes and socks',
       titleAr: 'الأحذية والجوارب',
-      subtitleEn: '',
-      subtitleAr: '',
+      subtitleEn: 'Most ulcers are caused by footwear, not by diabetes alone. This is the part you control.',
+      subtitleAr: 'معظم التقرحات سببها الحذاء لا السكري وحده. هذا هو الجزء الذي تتحكم به.',
       items: [
         Item(
           titleEn: 'Feel inside the shoe before wearing it',
@@ -197,8 +197,8 @@ const AppSpec spec = AppSpec(
       id: 'skin',
       titleEn: 'Skin, nails and the things not to do',
       titleAr: 'الجلد والأظافر وما لا يجب فعله',
-      subtitleEn: '',
-      subtitleAr: '',
+      subtitleEn: 'The home treatments that help normal feet are the ones that damage diabetic feet.',
+      subtitleAr: 'علاجات البيت التي تنفع الأقدام العادية هي التي تضر أقدام السكري.',
       items: [
         Item(
           titleEn: 'Wash and dry, especially between the toes',
@@ -248,8 +248,8 @@ const AppSpec spec = AppSpec(
       id: 'warning',
       titleEn: 'Signs that mean today, not next week',
       titleAr: 'علامات تعني اليوم لا الأسبوع القادم',
-      subtitleEn: '',
-      subtitleAr: '',
+      subtitleEn: 'These are the findings that change a foot from a check to an appointment.',
+      subtitleAr: 'هذه النتائج التي تحول القدم من فحص إلى موعد.',
       items: [
         Item(
           titleEn: 'Any break in the skin that is not healing',
@@ -306,8 +306,8 @@ const AppSpec spec = AppSpec(
       id: 'care',
       titleEn: 'Appointments and the bigger picture',
       titleAr: 'المواعيد والصورة الأكبر',
-      subtitleEn: '',
-      subtitleAr: '',
+      subtitleEn: 'The foot is downstream of glucose, blood pressure and smoking.',
+      subtitleAr: 'القدم في نهاية سلسلة الغلوكوز والضغط والتدخين.',
       items: [
         Item(
           titleEn: 'Know your risk category',
@@ -357,8 +357,8 @@ const AppSpec spec = AppSpec(
       id: 'life',
       titleEn: 'Everyday situations',
       titleAr: 'مواقف يومية',
-      subtitleEn: '',
-      subtitleAr: '',
+      subtitleEn: 'Travel, weather, sport and hotels all change the foot routine for a few days.',
+      subtitleAr: 'السفر والطقس والرياضة والفنادق تغيّر روتين القدم أياماً.',
       items: [
         Item(
           titleEn: 'Travel: pack the mirror and the shoes you trust',
